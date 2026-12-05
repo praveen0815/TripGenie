@@ -1,0 +1,1 @@
+"""TripGenie backend application package."""
