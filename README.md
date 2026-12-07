@@ -47,6 +47,25 @@ Open:
 
 Copy `backend/.env.example` to `backend/.env` for local overrides.
 
+Configure `DATABASE_URL` for PostgreSQL and set both JWT secret variables to independent random values of at least 32 characters.
+
+Create or update database migrations:
+
+```powershell
+cd backend
+.venv\Scripts\Activate.ps1
+alembic upgrade head
+```
+
+Authentication endpoints are available under `/api/v1/auth`:
+
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+- `POST /api/v1/auth/refresh`
+- `POST /api/v1/auth/logout`
+- `GET /api/v1/me`
+- `PATCH /api/v1/me`
+
 Run backend tests:
 
 ```powershell
