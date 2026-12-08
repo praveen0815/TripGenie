@@ -1,0 +1,30 @@
+batch: final-tripgenie-phases-8-to-12
+status: completed
+tasks:
+  - id: phase-8
+    status: implemented
+    evidence:
+      - backend/app/domain/agents/itinerary.py
+      - backend/app/domain/agents/accommodation.py
+      - backend/tests/test_phase8.py
+  - id: phase-9
+    status: implemented
+    evidence:
+      - backend/app/domain/orchestration/workflow.py
+      - backend/tests/test_orchestration.py
+  - id: phase-10
+    status: implemented
+    evidence:
+      - backend/app/domain/rag/service.py
+      - backend/tests/test_rag.py
+  - id: phase-11
+    status: implemented
+    evidence:
+      - frontend/src/App.tsx
+      - frontend/src/App.test.tsx
+  - id: phase-12
+    status: implemented
+    evidence:
+      - backend/app/domain/external/tools.py
+      - backend/app/api/v1/routes/integrations.py
+      - frontend/src/App.tsx

@@ -66,6 +66,24 @@ Authentication endpoints are available under `/api/v1/auth`:
 - `GET /api/v1/me`
 - `PATCH /api/v1/me`
 
+Phase 3 trip and itinerary endpoints are available under `/api/v1/trips` and `/api/v1/itineraries`.
+
+Phase 4 planning endpoints are available under `/api/v1/planning`:
+
+- `POST /api/v1/planning/understand`
+- `POST /api/v1/planning/draft`
+- `GET /api/v1/planning/providers/status`
+
+Planning defaults to the mock provider. Configure `LLM_PROVIDER`, `LLM_API_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`, and `LLM_TIMEOUT_SECONDS` for Gemini or an OpenAI-compatible provider. Mock and live provider behavior must remain explicitly distinguishable.
+
+External tool integration endpoints are available under `/api/v1/tools`; set `EXTERNAL_PROVIDER_MODE=live` only when live credentials and provider URLs are configured.
+
+Destination research is available at `POST /api/v1/research/destination`.
+
+Deterministic travel budget estimates are available at `POST /api/v1/budget/estimate`. Results are planning estimates, never confirmed prices.
+
+Itinerary, accommodation, central orchestration, and RAG endpoints are available under `/api/v1/agents`, `/api/v1/planning/coordinate`, and `/api/v1/rag`.
+
 Run backend tests:
 
 ```powershell

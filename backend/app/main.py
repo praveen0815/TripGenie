@@ -9,6 +9,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1.routes.health import router as health_router
 from app.api.v1.routes.auth import router as auth_router
 from app.api.v1.routes.profile import router as profile_router
+from app.api.v1.routes.travel import itinerary_router, router as travel_router
+from app.api.v1.routes.planning import router as planning_router
+from app.api.v1.routes.integrations import router as integrations_router
+from app.api.v1.routes.research import router as research_router
+from app.api.v1.routes.budget import router as budget_router
+from app.api.v1.routes.agents import router as agents_router
+from app.api.v1.routes.orchestration import router as orchestration_router
+from app.api.v1.routes.rag import router as rag_router
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
 from app.core.logging import configure_logging
@@ -63,6 +71,15 @@ def create_app() -> FastAPI:
     app.include_router(health_router, prefix="/api/v1")
     app.include_router(auth_router, prefix="/api/v1")
     app.include_router(profile_router, prefix="/api/v1")
+    app.include_router(travel_router, prefix="/api/v1")
+    app.include_router(itinerary_router, prefix="/api/v1")
+    app.include_router(planning_router, prefix="/api/v1")
+    app.include_router(integrations_router, prefix="/api/v1")
+    app.include_router(research_router, prefix="/api/v1")
+    app.include_router(budget_router, prefix="/api/v1")
+    app.include_router(agents_router, prefix="/api/v1")
+    app.include_router(orchestration_router, prefix="/api/v1")
+    app.include_router(rag_router, prefix="/api/v1")
     return app
 
 

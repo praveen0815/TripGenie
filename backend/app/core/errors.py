@@ -36,6 +36,16 @@ def install_error_handlers(app: FastAPI) -> None:
         exc: RequestValidationError,
     ) -> JSONResponse:
         correlation_id = getattr(request.state, "correlation_id", None)
+        details = []
+        for error in exc.errors():
+            normalized = dict(error)
+            ctx = normalized.get("ctx")
+            if isinstance(ctx, dict):
+                normalized["ctx"] = {
+                    key: str(value) if isinstance(value, Exception) else value
+                    for key, value in ctx.items()
+                }
+            details.append(normalized)
         return JSONResponse(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             content={
@@ -43,7 +53,7 @@ def install_error_handlers(app: FastAPI) -> None:
                     "code": "validation_error",
                     "message": "The request contains invalid fields.",
                     "correlation_id": correlation_id,
-                    "details": exc.errors(),
+                    "details": details,
                 }
             },
         )
