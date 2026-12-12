@@ -10,6 +10,13 @@ export async function getHealthStatus(): Promise<Response> {
 
 export type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE'
 
+type ApiErrorBody = {
+  error?: {
+    message?: string
+    details?: Array<{ loc?: Array<string | number>; msg?: string }>
+  }
+}
+
 export async function apiRequest<T>(
   path: string,
   method: HttpMethod = 'GET',
@@ -28,8 +35,12 @@ export async function apiRequest<T>(
   if (!response.ok) {
     let message = `Request failed (${response.status})`
     try {
-      const error = await response.json()
-      message = error.error?.message ?? message
+      const error: ApiErrorBody = await response.json()
+      const details = error.error?.details?.map(({ loc, msg }) => {
+        const field = loc?.filter((part) => part !== 'body').join('.')
+        return msg ? `${field ? `${field}: ` : ''}${msg}` : ''
+      }).filter(Boolean)
+      message = [error.error?.message ?? message, ...(details ?? [])].join(' ')
     } catch {
       // Keep the status-based fallback when the server has no JSON error body.
     }

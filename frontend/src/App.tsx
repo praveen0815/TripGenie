@@ -183,10 +183,10 @@ function App() {
             <h1>{view === 'login' ? 'Sign in to TripGenie' : 'Create your account'}</h1>
             <form onSubmit={(event) => auth(event, view)}>
               {view === 'register' && (
-                <label>Full name<input name="name" type="text" placeholder="Alex Morgan" required /></label>
+                <label>Full name<input name="name" type="text" placeholder="Alex Morgan" maxLength={100} required /></label>
               )}
               <label>Email address<input name="email" type="email" placeholder="you@example.com" required /></label>
-              <label>Password<input name="password" type="password" minLength={12} placeholder="At least 12 characters" required /></label>
+              <label>Password<input name="password" type="password" minLength={12} maxLength={128} placeholder="At least 12 characters" required /></label>
               <button className="primary full" disabled={busy}>{busy ? 'Please wait…' : view === 'login' ? 'Sign in' : 'Create account'}</button>
             </form>
             <p className="auth-switch">
